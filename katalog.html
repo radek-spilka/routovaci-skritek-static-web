@@ -1,0 +1,694 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Katalog – Routovací Skřítek</title>
+  <link rel="stylesheet" href="static/styl.css">
+  <link rel="stylesheet" href="static/staticky.css">
+  <link rel="icon" href="static/img/logo.svg" type="image/svg+xml">
+</head>
+<body>
+  <a href="#obsah">Přeskočit na obsah</a>
+  <div class="staticka-ukazka"><p>Statická ukázka školního projektu · fiktivní firma, nic se neprodává · <a href="https://github.com/radek-spilka/routovaci-skritek">celá aplikace na GitHubu</a></p></div>
+
+  <header>
+  <div>
+    <a href="index.html">
+      <img src="static/img/logo.svg" alt="" width="36" height="36">
+      <span>Routovací Skřítek</span>
+    </a>
+
+    <nav aria-label="Hlavní menu">
+      <ul>
+        <li><a href="sluzby.html" >Služby</a></li>
+        <li><a href="katalog.html" aria-current="page">Katalog</a></li>
+      </ul>
+    </nav>
+
+    <div>
+      
+        
+        
+      
+    </div>
+  </div>
+</header>
+
+  <main id="obsah">
+    
+<nav aria-label="Drobečková navigace" class="drobecky">
+  <ol>
+    <li><a href="index.html">Úvod</a></li>
+    <li><a href="katalog.html">Katalog</a></li>
+    <li id="drobek-kategorie" hidden><span aria-current="page"></span></li>
+  </ol>
+</nav>
+
+<h1 id="nadpis-katalogu">Katalog</h1>
+<p id="chyba-filtru" role="alert" hidden></p>
+
+
+
+<div class="katalog">
+  <aside id="panel-filtru" aria-label="Filtry">
+    <div class="panel-hlavicka">
+      <h2>Filtry</h2>
+      <button type="button" data-zavrit-filtry aria-label="Zavřít filtry">✕</button>
+    </div>
+
+    <form id="filtr" action="katalog.html" method="get">
+      <fieldset>
+        <legend>Kategorie</legend>
+        
+        <label><input type="checkbox" name="kategorie" value="1" > Switche</label>
+        
+        <label><input type="checkbox" name="kategorie" value="2" > Routery</label>
+        
+        <label><input type="checkbox" name="kategorie" value="3" > SFP moduly</label>
+        
+        <label><input type="checkbox" name="kategorie" value="4" > Příslušenství</label>
+        
+      </fieldset>
+
+      <fieldset>
+        <legend>Výrobce</legend>
+        
+        <label><input type="checkbox" name="vyrobce" value="2" > PortLabs</label>
+        
+        <label><input type="checkbox" name="vyrobce" value="1" > SkřítekNet</label>
+        
+        <label><input type="checkbox" name="vyrobce" value="3" > VlnaNet</label>
+        
+      </fieldset>
+
+      <fieldset>
+        <legend>Cena (Kč)</legend>
+        <div class="dve-pole">
+          <input type="number" name="cena_od" min="0" step="1" placeholder="od" aria-label="Cena od" value="">
+          <input type="number" name="cena_do" min="0" step="1" placeholder="do" aria-label="Cena do" value="">
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend><label for="porty_min">Porty RJ45 (min.)</label></legend>
+        <select id="porty_min" name="porty_min">
+          <option value="">Nezáleží</option>
+          
+          <option value="5" >5</option>
+          
+          <option value="8" >8</option>
+          
+          <option value="16" >16</option>
+          
+          <option value="24" >24</option>
+          
+          <option value="48" >48</option>
+          
+        </select>
+      </fieldset>
+
+      <fieldset>
+        <legend><label for="rychlost_min">Rychlost portů</label></legend>
+        <select id="rychlost_min" name="rychlost_min">
+          <option value="">Nezáleží</option>
+          
+          <option value="1000" >1 Gb/s a více</option>
+          
+          <option value="2500" >2,5 Gb/s a více</option>
+          
+          <option value="10000" >10 Gb/s</option>
+          
+        </select>
+      </fieldset>
+
+      <fieldset>
+        <legend>PoE</legend>
+        <div class="v-rade">
+          
+          <label><input type="radio" name="poe" value="zadne" checked> Nezáleží</label>
+          
+          <label><input type="radio" name="poe" value="poe" > PoE</label>
+          
+          <label><input type="radio" name="poe" value="poe_plus" > PoE+</label>
+          
+        </div>
+        <p class="napoveda">PoE+ je zpětně kompatibilní, PoE proto zahrne i PoE+.</p>
+      </fieldset>
+
+      <fieldset>
+        <legend><label for="poe_budget_min">PoE rozpočet (min. W)</label></legend>
+        <input id="poe_budget_min" type="number" name="poe_budget_min" min="0" step="10" value="">
+      </fieldset>
+
+      <fieldset>
+        <legend>SFP / SFP+ sloty (min.)</legend>
+        <div class="dve-pole">
+          <input type="number" name="sfp_min" min="0" max="100" aria-label="SFP sloty minimálně" placeholder="SFP" value="">
+          <input type="number" name="sfp_plus_min" min="0" max="100" aria-label="SFP+ sloty minimálně" placeholder="SFP+" value="">
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Funkce</legend>
+        <label><input type="checkbox" name="l3" value="true" > L3 (routování)</label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Routovací protokoly</legend>
+        <div class="v-rade">
+          
+          <label><input type="checkbox" name="protokol" value="2" > BGP</label>
+          
+          <label><input type="checkbox" name="protokol" value="1" > OSPF</label>
+          
+          <label><input type="checkbox" name="protokol" value="3" > RIP</label>
+          
+        </div>
+        <p class="napoveda">Zařízení musí umět všechny vybrané.</p>
+      </fieldset>
+
+      <button type="submit" data-bez-js>Použít filtr</button>
+      <a class="tlacitko" href="katalog.html" data-zrusit-filtry>Zrušit všechny filtry</a>
+    </form>
+
+    <div class="panel-paticka">
+      <a class="tlacitko" href="katalog.html" data-zrusit-filtry>Zrušit</a>
+      <button type="button" class="tlacitko hlavni" data-zavrit-filtry data-pocet-tlacitko>Zobrazit 30 produktů</button>
+    </div>
+  </aside>
+
+  <section aria-labelledby="pocet-vysledku">
+    <div class="nastroje">
+      <button type="button" class="jen-mobil" data-otevrit-filtry aria-controls="panel-filtru" aria-expanded="false">Filtry ▾</button>
+      <h2 id="pocet-vysledku" aria-live="polite">Nalezeno 30 produktů</h2>
+      <label class="razeni">Řadit:
+        <select name="razeni" form="filtr">
+          
+          <option value="cena_asc" selected>Cena vzestupně</option>
+          
+          <option value="cena_desc" >Cena sestupně</option>
+          
+          <option value="nazev_asc" >Název A–Z</option>
+          
+          <option value="nazev_desc" >Název Z–A</option>
+          
+        </select>
+      </label>
+    </div>
+
+    <ul id="stitky" class="stitky" aria-label="Aktivní filtry"></ul>
+
+    <div id="vypis" class="produkty">
+      
+<article class="produkt">
+  <a href="produkt-PATCH-C6-1M.html" data-pole="url" tabindex="-1" aria-hidden="true">
+    <img src="static/img/produkty/PATCH-C6-1M.png" alt="" data-pole="obrazek" loading="lazy" width="400" height="300">
+  </a>
+  <h3><a href="produkt-PATCH-C6-1M.html" data-pole="nazev">Patch kabel Cat6 1 m</a></h3>
+  <ul data-pole="parametry">
+    
+  </ul>
+  <p data-pole="cena_text">49 Kč</p>
+  <p data-pole="dostupnost" >✓ Skladem 300 ks</p>
+  
+    
+  
+</article>
+
+<article class="produkt">
+  <a href="produkt-PATCH-C6A-3M.html" data-pole="url" tabindex="-1" aria-hidden="true">
+    <img src="static/img/produkty/PATCH-C6A-3M.png" alt="" data-pole="obrazek" loading="lazy" width="400" height="300">
+  </a>
+  <h3><a href="produkt-PATCH-C6A-3M.html" data-pole="nazev">Patch kabel Cat6a 3 m</a></h3>
+  <ul data-pole="parametry">
+    
+  </ul>
+  <p data-pole="cena_text">119 Kč</p>
+  <p data-pole="dostupnost" >✓ Skladem 120 ks</p>
+  
+    
+  
+</article>
+
+<article class="produkt">
+  <a href="produkt-RACK-EARS-19.html" data-pole="url" tabindex="-1" aria-hidden="true">
+    <img src="static/img/produkty/RACK-EARS-19.png" alt="" data-pole="obrazek" loading="lazy" width="400" height="300">
+  </a>
+  <h3><a href="produkt-RACK-EARS-19.html" data-pole="nazev">Rackové uši 19&#34;</a></h3>
+  <ul data-pole="parametry">
+    
+  </ul>
+  <p data-pole="cena_text">390 Kč</p>
+  <p data-pole="dostupnost" >✓ Skladem 50 ks</p>
+  
+    
+  
+</article>
+
+<article class="produkt">
+  <a href="produkt-SFP-1G-SX.html" data-pole="url" tabindex="-1" aria-hidden="true">
+    <img src="static/img/produkty/SFP-1G-SX.png" alt="" data-pole="obrazek" loading="lazy" width="400" height="300">
+  </a>
+  <h3><a href="produkt-SFP-1G-SX.html" data-pole="nazev">SkřítekNet SFP 1G SX</a></h3>
+  <ul data-pole="parametry">
+    <li>Modul 1 Gb/s</li>
+  </ul>
+  <p data-pole="cena_text">390 Kč</p>
+  <p data-pole="dostupnost" >✓ Skladem 40 ks</p>
+  
+    
+  
+</article>
+
+<article class="produkt">
+  <a href="produkt-SFP-1G-T.html" data-pole="url" tabindex="-1" aria-hidden="true">
+    <img src="static/img/produkty/SFP-1G-T.png" alt="" data-pole="obrazek" loading="lazy" width="400" height="300">
+  </a>
+  <h3><a href="produkt-SFP-1G-T.html" data-pole="nazev">SkřítekNet SFP 1G RJ45</a></h3>
+  <ul data-pole="parametry">
+    <li>Modul 1 Gb/s</li>
+  </ul>
+  <p data-pole="cena_text">490 Kč</p>
+  <p data-pole="dostupnost" >✓ Skladem 18 ks</p>
+  
+    
+  
+</article>
+
+<article class="produkt">
+  <a href="produkt-SFP-1G-LX.html" data-pole="url" tabindex="-1" aria-hidden="true">
+    <img src="static/img/produkty/SFP-1G-LX.png" alt="" data-pole="obrazek" loading="lazy" width="400" height="300">
+  </a>
+  <h3><a href="produkt-SFP-1G-LX.html" data-pole="nazev">SkřítekNet SFP 1G LX</a></h3>
+  <ul data-pole="parametry">
+    <li>Modul 1 Gb/s</li>
+  </ul>
+  <p data-pole="cena_text">590 Kč</p>
+  <p data-pole="dostupnost" >✓ Skladem 25 ks</p>
+  
+    
+  
+</article>
+
+<article class="produkt">
+  <a href="produkt-DAC-10G-1M.html" data-pole="url" tabindex="-1" aria-hidden="true">
+    <img src="static/img/produkty/DAC-10G-1M.png" alt="" data-pole="obrazek" loading="lazy" width="400" height="300">
+  </a>
+  <h3><a href="produkt-DAC-10G-1M.html" data-pole="nazev">SFP+ DAC kabel 1 m</a></h3>
+  <ul data-pole="parametry">
+    <li>Modul 10 Gb/s</li>
+  </ul>
+  <p data-pole="cena_text">690 Kč</p>
+  <p data-pole="dostupnost" >✓ Skladem 30 ks</p>
+  
+    
+  
+</article>
+
+<article class="produkt">
+  <a href="produkt-POE-INJ-30.html" data-pole="url" tabindex="-1" aria-hidden="true">
+    <img src="static/img/produkty/POE-INJ-30.png" alt="" data-pole="obrazek" loading="lazy" width="400" height="300">
+  </a>
+  <h3><a href="produkt-POE-INJ-30.html" data-pole="nazev">PoE+ injektor 30 W</a></h3>
+  <ul data-pole="parametry">
+    <li>2× 1 Gb/s · PoE+ 30 W</li>
+  </ul>
+  <p data-pole="cena_text">790 Kč</p>
+  <p data-pole="dostupnost" >✓ Skladem 14 ks</p>
+  
+    
+  
+</article>
+
+<article class="produkt">
+  <a href="produkt-DAC-10G-3M.html" data-pole="url" tabindex="-1" aria-hidden="true">
+    <img src="static/img/produkty/DAC-10G-3M.png" alt="" data-pole="obrazek" loading="lazy" width="400" height="300">
+  </a>
+  <h3><a href="produkt-DAC-10G-3M.html" data-pole="nazev">SFP+ DAC kabel 3 m</a></h3>
+  <ul data-pole="parametry">
+    <li>Modul 10 Gb/s</li>
+  </ul>
+  <p data-pole="cena_text">890 Kč</p>
+  <p data-pole="dostupnost" >✓ Skladem 15 ks</p>
+  
+    
+  
+</article>
+
+<article class="produkt">
+  <a href="produkt-SFP-10G-SR.html" data-pole="url" tabindex="-1" aria-hidden="true">
+    <img src="static/img/produkty/SFP-10G-SR.png" alt="" data-pole="obrazek" loading="lazy" width="400" height="300">
+  </a>
+  <h3><a href="produkt-SFP-10G-SR.html" data-pole="nazev">SkřítekNet SFP+ 10G SR</a></h3>
+  <ul data-pole="parametry">
+    <li>Modul 10 Gb/s</li>
+  </ul>
+  <p data-pole="cena_text">1 290 Kč</p>
+  <p data-pole="dostupnost" >✓ Skladem 2 ks</p>
+  
+    
+  
+</article>
+
+<article class="produkt">
+  <a href="produkt-SW-8-LITE.html" data-pole="url" tabindex="-1" aria-hidden="true">
+    <img src="static/img/produkty/SW-8-LITE.png" alt="" data-pole="obrazek" loading="lazy" width="400" height="300">
+  </a>
+  <h3><a href="produkt-SW-8-LITE.html" data-pole="nazev">SkřítekNet SW-8 Lite</a></h3>
+  <ul data-pole="parametry">
+    <li>8× 1 Gb/s</li>
+  </ul>
+  <p data-pole="cena_text">1 290 Kč</p>
+  <p data-pole="dostupnost" >✓ Skladem 25 ks</p>
+  
+    
+  
+</article>
+
+<article class="produkt">
+  <a href="produkt-PL-SFP-10G-T.html" data-pole="url" tabindex="-1" aria-hidden="true">
+    <img src="static/img/produkty/PL-SFP-10G-T.png" alt="" data-pole="obrazek" loading="lazy" width="400" height="300">
+  </a>
+  <h3><a href="produkt-PL-SFP-10G-T.html" data-pole="nazev">PortLabs SFP+ 10G RJ45</a></h3>
+  <ul data-pole="parametry">
+    <li>Modul 10 Gb/s</li>
+  </ul>
+  <p data-pole="cena_text">1 990 Kč</p>
+  <p data-pole="dostupnost" >✓ Skladem 6 ks</p>
+  
+    
+  
+</article>
+
+<article class="produkt">
+  <a href="produkt-PL-R5.html" data-pole="url" tabindex="-1" aria-hidden="true">
+    <img src="static/img/produkty/PL-R5.png" alt="" data-pole="obrazek" loading="lazy" width="400" height="300">
+  </a>
+  <h3><a href="produkt-PL-R5.html" data-pole="nazev">PortLabs PL-R5 Home</a></h3>
+  <ul data-pole="parametry">
+    <li>5× 1 Gb/s</li><li>L3</li>
+  </ul>
+  <p data-pole="cena_text">2 190 Kč</p>
+  <p data-pole="dostupnost" >✓ Skladem 20 ks</p>
+  
+    
+  
+</article>
+
+<article class="produkt">
+  <a href="produkt-SFP-10G-LR.html" data-pole="url" tabindex="-1" aria-hidden="true">
+    <img src="static/img/produkty/SFP-10G-LR.png" alt="" data-pole="obrazek" loading="lazy" width="400" height="300">
+  </a>
+  <h3><a href="produkt-SFP-10G-LR.html" data-pole="nazev">SkřítekNet SFP+ 10G LR</a></h3>
+  <ul data-pole="parametry">
+    <li>Modul 10 Gb/s</li>
+  </ul>
+  <p data-pole="cena_text">2 190 Kč</p>
+  <p data-pole="dostupnost" >✓ Skladem 12 ks</p>
+  
+    
+  
+</article>
+
+<article class="produkt">
+  <a href="produkt-SW-8P.html" data-pole="url" tabindex="-1" aria-hidden="true">
+    <img src="static/img/produkty/SW-8P.png" alt="" data-pole="obrazek" loading="lazy" width="400" height="300">
+  </a>
+  <h3><a href="produkt-SW-8P.html" data-pole="nazev">SkřítekNet SW-8P</a></h3>
+  <ul data-pole="parametry">
+    <li>8× 1 Gb/s · PoE 65 W</li><li>1× SFP</li>
+  </ul>
+  <p data-pole="cena_text">2 490 Kč</p>
+  <p data-pole="dostupnost" >✓ Skladem 12 ks</p>
+  
+    
+  
+</article>
+
+<article class="produkt">
+  <a href="produkt-PL-24G.html" data-pole="url" tabindex="-1" aria-hidden="true">
+    <img src="static/img/produkty/PL-24G.png" alt="" data-pole="obrazek" loading="lazy" width="400" height="300">
+  </a>
+  <h3><a href="produkt-PL-24G.html" data-pole="nazev">PortLabs PL-24G</a></h3>
+  <ul data-pole="parametry">
+    <li>24× 1 Gb/s</li><li>4× SFP</li>
+  </ul>
+  <p data-pole="cena_text">4 490 Kč</p>
+  <p data-pole="dostupnost" >✓ Skladem 10 ks</p>
+  
+    
+  
+</article>
+
+<article class="produkt">
+  <a href="produkt-PL-16P.html" data-pole="url" tabindex="-1" aria-hidden="true">
+    <img src="static/img/produkty/PL-16P.png" alt="" data-pole="obrazek" loading="lazy" width="400" height="300">
+  </a>
+  <h3><a href="produkt-PL-16P.html" data-pole="nazev">PortLabs PL-16P</a></h3>
+  <ul data-pole="parametry">
+    <li>16× 1 Gb/s · PoE+ 150 W</li><li>2× SFP</li>
+  </ul>
+  <p data-pole="cena_text">5 990 Kč</p>
+  <p data-pole="dostupnost" >✓ Skladem 6 ks</p>
+  
+    
+  
+</article>
+
+<article class="produkt">
+  <a href="produkt-RT-5GP.html" data-pole="url" tabindex="-1" aria-hidden="true">
+    <img src="static/img/produkty/RT-5GP.png" alt="" data-pole="obrazek" loading="lazy" width="400" height="300">
+  </a>
+  <h3><a href="produkt-RT-5GP.html" data-pole="nazev">SkřítekNet RT-5GP</a></h3>
+  <ul data-pole="parametry">
+    <li>5× 1 Gb/s · PoE 30 W</li><li>1× SFP · L3</li>
+  </ul>
+  <p data-pole="cena_text">6 490 Kč</p>
+  <p data-pole="dostupnost" >✓ Skladem 8 ks</p>
+  
+    
+  
+</article>
+
+<article class="produkt">
+  <a href="produkt-SW-24P-LITE.html" data-pole="url" tabindex="-1" aria-hidden="true">
+    <img src="static/img/produkty/SW-24P-LITE.png" alt="" data-pole="obrazek" loading="lazy" width="400" height="300">
+  </a>
+  <h3><a href="produkt-SW-24P-LITE.html" data-pole="nazev">SkřítekNet SW-24P-Lite</a></h3>
+  <ul data-pole="parametry">
+    <li>24× 1 Gb/s · PoE+ 195 W</li><li>2× SFP+</li>
+  </ul>
+  <p data-pole="cena_text">8 490 Kč</p>
+  <p data-pole="dostupnost" >✓ Skladem 4 ks</p>
+  
+    
+  
+</article>
+
+<article class="produkt">
+  <a href="produkt-RT-5G-L3.html" data-pole="url" tabindex="-1" aria-hidden="true">
+    <img src="static/img/produkty/RT-5G-L3.png" alt="" data-pole="obrazek" loading="lazy" width="400" height="300">
+  </a>
+  <h3><a href="produkt-RT-5G-L3.html" data-pole="nazev">SkřítekNet RT-5G</a></h3>
+  <ul data-pole="parametry">
+    <li>5× 1 Gb/s</li><li>1× SFP · L3</li>
+  </ul>
+  <p data-pole="cena_text">9 990 Kč</p>
+  <p data-pole="dostupnost" >✓ Skladem 6 ks</p>
+  
+    
+  
+</article>
+
+<article class="produkt">
+  <a href="produkt-VN-R2500.html" data-pole="url" tabindex="-1" aria-hidden="true">
+    <img src="static/img/produkty/VN-R2500.png" alt="" data-pole="obrazek" loading="lazy" width="400" height="300">
+  </a>
+  <h3><a href="produkt-VN-R2500.html" data-pole="nazev">VlnaNet VN-R2500</a></h3>
+  <ul data-pole="parametry">
+    <li>8× 2,5 Gb/s</li><li>1× SFP+ · L3</li>
+  </ul>
+  <p data-pole="cena_text">12 490 Kč</p>
+  <p data-pole="dostupnost" >✓ Skladem 5 ks</p>
+  
+    
+  
+</article>
+
+<article class="produkt">
+  <a href="produkt-SW-24P-10G.html" data-pole="url" tabindex="-1" aria-hidden="true">
+    <img src="static/img/produkty/SW-24P-10G.png" alt="" data-pole="obrazek" loading="lazy" width="400" height="300">
+  </a>
+  <h3><a href="produkt-SW-24P-10G.html" data-pole="nazev">SkřítekNet SW-24P</a></h3>
+  <ul data-pole="parametry">
+    <li>24× 1 Gb/s · PoE+ 370 W</li><li>4× SFP+ · L3</li>
+  </ul>
+  <p data-pole="cena_text">12 990 Kč</p>
+  <p data-pole="dostupnost" >✓ Skladem 15 ks</p>
+  
+    
+  
+</article>
+
+<article class="produkt">
+  <a href="produkt-SW-24P-X.html" data-pole="url" tabindex="-1" aria-hidden="true">
+    <img src="static/img/produkty/SW-24P-X.png" alt="" data-pole="obrazek" loading="lazy" width="400" height="300">
+  </a>
+  <h3><a href="produkt-SW-24P-X.html" data-pole="nazev">SkřítekNet SW-24P-X</a></h3>
+  <ul data-pole="parametry">
+    <li>24× 1 Gb/s · PoE+ 370 W</li><li>4× SFP+ · L3</li>
+  </ul>
+  <p data-pole="cena_text">14 490 Kč</p>
+  <p data-pole="dostupnost" >✓ Skladem 2 ks</p>
+  
+    
+  
+</article>
+
+<article class="produkt">
+  <a href="produkt-SW-28P.html" data-pole="url" tabindex="-1" aria-hidden="true">
+    <img src="static/img/produkty/SW-28P.png" alt="" data-pole="obrazek" loading="lazy" width="400" height="300">
+  </a>
+  <h3><a href="produkt-SW-28P.html" data-pole="nazev">SkřítekNet SW-28P</a></h3>
+  <ul data-pole="parametry">
+    <li>24× 1 Gb/s · PoE+ 410 W</li><li>4× SFP+ · L3</li>
+  </ul>
+  <p data-pole="cena_text">15 990 Kč</p>
+  <p data-pole="dostupnost" >✓ Skladem 9 ks</p>
+  
+    
+  
+</article>
+
+<article class="produkt">
+  <a href="produkt-PL-8XG.html" data-pole="url" tabindex="-1" aria-hidden="true">
+    <img src="static/img/produkty/PL-8XG.png" alt="" data-pole="obrazek" loading="lazy" width="400" height="300">
+  </a>
+  <h3><a href="produkt-PL-8XG.html" data-pole="nazev">PortLabs PL-8XG</a></h3>
+  <ul data-pole="parametry">
+    <li>8× 10 Gb/s</li><li>2× SFP+</li>
+  </ul>
+  <p data-pole="cena_text">17 490 Kč</p>
+  <p data-pole="dostupnost" >✓ Skladem 3 ks</p>
+  
+    
+  
+</article>
+
+<article class="produkt">
+  <a href="produkt-RT-10X.html" data-pole="url" tabindex="-1" aria-hidden="true">
+    <img src="static/img/produkty/RT-10X.png" alt="" data-pole="obrazek" loading="lazy" width="400" height="300">
+  </a>
+  <h3><a href="produkt-RT-10X.html" data-pole="nazev">SkřítekNet RT-10X</a></h3>
+  <ul data-pole="parametry">
+    <li>10× 1 Gb/s</li><li>2× SFP · 2× SFP+ · L3</li>
+  </ul>
+  <p data-pole="cena_text">18 990 Kč</p>
+  <p data-pole="dostupnost" >✓ Skladem 4 ks</p>
+  
+    
+  
+</article>
+
+<article class="produkt">
+  <a href="produkt-SW-24MP.html" data-pole="url" tabindex="-1" aria-hidden="true">
+    <img src="static/img/produkty/SW-24MP.png" alt="" data-pole="obrazek" loading="lazy" width="400" height="300">
+  </a>
+  <h3><a href="produkt-SW-24MP.html" data-pole="nazev">SkřítekNet SW-24MP</a></h3>
+  <ul data-pole="parametry">
+    <li>24× 2,5 Gb/s · PoE+ 400 W</li><li>4× SFP+ · L3</li>
+  </ul>
+  <p data-pole="cena_text">19 990 Kč</p>
+  <p data-pole="dostupnost" >✓ Skladem 7 ks</p>
+  
+    
+  
+</article>
+
+<article class="produkt">
+  <a href="produkt-SW-48P-10G.html" data-pole="url" tabindex="-1" aria-hidden="true">
+    <img src="static/img/produkty/SW-48P-10G.png" alt="" data-pole="obrazek" loading="lazy" width="400" height="300">
+  </a>
+  <h3><a href="produkt-SW-48P-10G.html" data-pole="nazev">SkřítekNet SW-48P</a></h3>
+  <ul data-pole="parametry">
+    <li>48× 1 Gb/s · PoE+ 740 W</li><li>4× SFP+ · L3</li>
+  </ul>
+  <p data-pole="cena_text">24 900 Kč</p>
+  <p data-pole="dostupnost" data-neni-skladem>✗ Není skladem</p>
+  
+    
+  
+</article>
+
+<article class="produkt">
+  <a href="produkt-VN-48X.html" data-pole="url" tabindex="-1" aria-hidden="true">
+    <img src="static/img/produkty/VN-48X.png" alt="" data-pole="obrazek" loading="lazy" width="400" height="300">
+  </a>
+  <h3><a href="produkt-VN-48X.html" data-pole="nazev">VlnaNet VN-48X</a></h3>
+  <ul data-pole="parametry">
+    <li>48× 10 Gb/s</li><li>6× SFP+ · L3</li>
+  </ul>
+  <p data-pole="cena_text">59 900 Kč</p>
+  <p data-pole="dostupnost" >✓ Skladem 2 ks</p>
+  
+    
+  
+</article>
+
+<article class="produkt">
+  <a href="produkt-VN-CORE16.html" data-pole="url" tabindex="-1" aria-hidden="true">
+    <img src="static/img/produkty/VN-CORE16.png" alt="" data-pole="obrazek" loading="lazy" width="400" height="300">
+  </a>
+  <h3><a href="produkt-VN-CORE16.html" data-pole="nazev">VlnaNet VN-Core 16</a></h3>
+  <ul data-pole="parametry">
+    <li>4× 1 Gb/s</li><li>12× SFP+ · L3</li>
+  </ul>
+  <p data-pole="cena_text">89 000 Kč</p>
+  <p data-pole="dostupnost" >✓ Skladem 1 ks</p>
+  
+    
+  
+</article>
+
+    </div>
+    <p id="nic-nenalezeno" class="tlumene" hidden>
+      Filtru neodpovídá žádný produkt. Zkuste některý filtr zrušit.
+    </p>
+  </section>
+</div>
+
+<template id="vzor-karty">
+<article class="produkt">
+  <a href="" data-pole="url" tabindex="-1" aria-hidden="true">
+    <img src="" alt="" data-pole="obrazek" loading="lazy" width="400" height="300">
+  </a>
+  <h3><a href="" data-pole="nazev"></a></h3>
+  <ul data-pole="parametry">
+    
+  </ul>
+  <p data-pole="cena_text"></p>
+  <p data-pole="dostupnost" ></p>
+  
+    
+  
+</article>
+</template>
+
+  </main>
+
+  <footer>
+    <div>
+      <p>© Routovací Skřítek s. r. o.</p>
+      <p>info@routovaciskritek.cz · +420 555 123 456 · <a href="https://github.com/radek-spilka/routovaci-skritek">GitHub</a></p>
+    </div>
+  </footer>
+
+  <script src="static/js/hlavicka.js" defer></script>
+  
+  
+<script src="static/js/filtr-staticky.js" defer></script>
+<script src="static/js/katalog.js" defer></script>
+
+</body>
+</html>
