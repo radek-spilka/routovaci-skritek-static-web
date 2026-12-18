@@ -2,7 +2,7 @@
 
 Statická verze webu fiktivní firmy Routovací Skřítek s. r. o. (jen HTML, CSS, JavaScript a JSON, bez serveru). Slouží jako ukázka, jak web vypadá – přihlášení, košík ani administrace tu nejsou.
 
-🌐 **Web:** [www.routovaciskritek.cz](https://www.routovaciskritek.cz) (bude fungovat do 16.12.2027)
+🌐 **Web:** [www.routovaciskritek.cz](https://www.routovaciskritek.cz) _(funkční odkaz do 16.12.2027)_
 
 **Celá aplikace (FastAPI, SQLite, role, objednávky, sklad):** [radek-spilka/routovaci-skritek](https://github.com/radek-spilka/routovaci-skritek)
 
